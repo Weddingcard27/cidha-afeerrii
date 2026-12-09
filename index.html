@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dani &amp; Betty — Afeerrii Cidhaa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #070707;
+      --bg-card: #121212;
+      --bg-input: #1b1b1b;
+      --cream: #f4efe6;
+      --muted: #a6a096;
+      --border: rgba(244, 239, 230, 0.14);
+      --accent: #e6dcc8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--cream);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Poostaa Jalqabaa */
+    #envelope-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #e9e2d5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      cursor: pointer;
+    }
+
+    #envelope-screen.opened {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    .envelope-flaps {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        linear-gradient(135deg, rgba(0,0,0,0.04) 25%, transparent 25%) -20px 0,
+        linear-gradient(225deg, rgba(0,0,0,0.04) 25%, transparent 25%) -20px 0,
+        linear-gradient(315deg, rgba(0,0,0,0.04) 25%, transparent 25%),
+        linear-gradient(45deg, rgba(0,0,0,0.04) 25%, transparent 25%);
+      background-size: 40px 40px;
+    }
+
+    .wax-seal {
+      width: 118px;
+      height: 118px;
+      border-radius: 47% 53% 51% 49% / 48% 52% 48% 52%;
+      background: radial-gradient(circle at 30% 28%, #343434, #141414 68%, #090909 100%);
+      box-shadow:
+        0 14px 28px rgba(0, 0, 0, 0.45),
+        inset 0 2px 5px rgba(255, 255, 255, 0.22),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #b7ada0;
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.1rem;
+      letter-spacing: 1px;
+      border: 2px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.35s ease;
+      user-select: none;
+    }
+
+    #envelope-screen:hover .wax-seal {
+      transform: scale(1.06);
+    }
+
+    .click-hint {
+      position: absolute;
+      bottom: 48px;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #4d4840;
+      animation: pulseText 2s infinite;
+    }
+
+    @keyframes pulseText {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+
+    /* Main Container */
+    .invite-wrapper {
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--bg-dark);
+      min-height: 100vh;
+      position: relative;
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Muuziqaa */
+    .audio-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(18, 18, 18, 0.88);
+      color: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      font-size: 1rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      min-height: 760px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 36px 24px 48px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero img.bg-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.08);
+      z-index: 0;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(7, 7, 7, 0.12) 0%,
+        rgba(7, 7, 7, 0.35) 48%,
+        rgba(7, 7, 7, 0.92) 82%,
+        #070707 100%
+      );
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .couple-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.3rem;
+      line-height: 1.05;
+      color: #ffffff;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.65);
+    }
+
+    .save-date-sub {
+      margin-top: 6px;
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .date-line {
+      margin-top: 4px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.14em;
+      color: var(--cream);
+    }
+
+    .greeting {
+      margin-top: 28px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.55rem;
+      color: #ffffff;
+    }
+
+    .bilingual-note {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .letter-body {
+      margin-top: 16px;
+      font-size: 0.84rem;
+      line-height: 1.75;
+      color: #dcd6cb;
+    }
+
+    .sincerely {
+      margin-top: 22px;
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    .sincerely strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.9rem;
+      color: var(--cream);
+      letter-spacing: 0.16em;
+    }
+
+    /* Wave Divider */
+    .wave-divider {
+      width: 100%;
+      height: 76px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-dark);
+    }
+
+    .wave-divider svg {
+      width: 100%;
+      height: 76px;
+    }
+
+    /* Section Headings */
+    .section {
+      padding: 28px 22px 44px;
+      text-align: center;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 2.2rem;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .section-couple {
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    /* Calendar & Countdown */
+    .calendar-box {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      padding: 20px 14px 24px;
+      background: #111;
+    }
+
+    .calendar-box img.cal-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.28;
+      z-index: 0;
+    }
+
+    .calendar-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .weekdays, .days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+
+    .weekdays {
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .day-cell {
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.84rem;
+      color: var(--cream);
+      border-radius: 50%;
+    }
+
+    .day-cell.special {
+      position: relative;
+      font-weight: 600;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+    }
+
+    .day-cell.special::after {
+      content: "♥";
+      position: absolute;
+      bottom: -11px;
+      font-size: 0.65rem;
+      color: #ff6b81;
+    }
+
+    .journey-text {
+      margin-top: 26px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.45rem;
+      color: #fff;
+    }
+
+    .journey-text span {
+      color: #ff6b81;
+    }
+
+    .countdown-grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .count-card {
+      background: rgba(15, 15, 15, 0.82);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 6px;
+    }
+
+    .count-num {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .count-label {
+      margin-top: 3px;
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    .btn-outline {
+      margin-top: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(20, 20, 20, 0.85);
+      color: var(--cream);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: background 0.25s ease;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      text-align: left;
+      padding-left: 28px;
+      margin-top: 14px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: 10px;
+      bottom: 10px;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .timeline-item {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    .timeline-badge {
+      position: absolute;
+      left: -28px;
+      top: 18px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--cream);
+      color: var(--bg-dark);
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .timeline-item h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      margin-bottom: 4px;
+    }
+
+    .timeline-item p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .timeline-time {
+      margin-top: 8px;
+      display: inline-block;
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+    }
+
+    /* Gallery Slider */
+    .gallery-container {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #111;
+    }
+
+    .gallery-slide {
+      display: none;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+    }
+
+    .gallery-slide.active {
+      display: block;
+    }
+
+    .gallery-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(0, 0, 0, 0.55);
+      color: #fff;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .gallery-nav.prev { left: 12px; }
+    .gallery-nav.next { right: 12px; }
+
+    .gallery-dots {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+    }
+
+    .dot.active {
+      background: var(--cream);
+      transform: scale(1.2);
+    }
+
+    /* Location Map Card */
+    .map-card {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 250px;
+      border: 0;
+    }
+
+    .map-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 14px;
+    }
+
+    .map-tab {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--muted);
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .map-tab.active {
+      background: var(--cream);
+      color: var(--bg-dark);
+      font-weight: 600;
+    }
+
+    /* RSVP Form */
+    .rsvp-form {
+      text-align: left;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 18px;
+    }
+
+    .field-group {
+      margin-bottom: 18px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      background: rgba(255, 255, 255, 0.02);
+      cursor: pointer;
+      font-size: 0.86rem;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 13px;
+      border-radius: 999px;
+      border: none;
+      background: var(--cream);
+      color: var(--bg-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .rsvp-status {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: #8be9a8;
+      text-align: center;
+      min-height: 20px;
+    }
+
+    /* Footer */
+    .footer-banner {
+      position: relative;
+      padding: 70px 24px 56px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .footer-banner img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.35;
+      z-index: 0;
+    }
+
+    .footer-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, #070707 15%, rgba(7, 7, 7, 0.65) 100%);
+      z-index: 1;
+    }
+
+    .footer-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.6rem;
+      color: #fff;
+    }
+
+    .footer-credit {
+      margin-top: 8px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Poostaa Jalqabaa -->
+  <div id="envelope-screen" onclick="openInvitation()">
+    <div class="envelope-flaps">
+      <div class="wax-seal">D &amp; B</div>
+      <div class="click-hint">Afeerrii Banuuf Cuqaasaa</div>
+    </div>
+  </div>
+
+  <!-- Qabduu Muuziqaa -->
+  <button class="audio-btn" id="audioToggle" title="Sagalee Bani/Cufi" onclick="toggleAudio()">♪</button>
+  <audio id="bgMusic" loop preload="auto" src="https://github.com/YAYa1894/cidha-afeerrii/raw/refs/heads/main/%E1%8A%A5%E1%8A%9B%E1%88%9D_%E1%8A%A0%E1%88%88%E1%8A%95_%E1%88%9D%E1%88%B5%E1%8C%8B%E1%8A%93_Wedding_song_Mahanaim_worship_&_Gospel_Ministry_%E1%8A%A5%E1%8A%9B%E1%88%9D.mp3"></audio>
+
+  <main class="invite-wrapper">
+    <!-- Seensa & Dhaamsa -->
+    <section class="hero">
+      <img class="bg-photo" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80" alt="Suuraa Misirroowwanii" />
+      <div class="hero-content">
+        <h1 class="couple-script">Dani &amp; Betty</h1>
+        <div class="save-date-sub">Guyyaa Qabadhaa</div>
+        <div class="date-line">24 . 01 . 2027</div>
+
+        <h2 class="greeting">Kabajamoo Maatii fi Michoota Keenya</h2>
+
+        <p class="bilingual-note">
+          Baga nagaan gara cidha keenyaa dhuftan!
+        </p>
+
+        <p class="letter-body">
+          Ayyaana Waaqayyootii fi garaa galateeffatuun, guyyaa jireenya keenyaa keessatti adda ta’e kana isin waliin kabajuuf baay’ee gammadneerra. Waaqayyo walitti nu fidee imala keenya eebbiseera; har’as boqonnaa haaraa bareedaa kana yeroo jalqabnu tokkummaa gaa’ela keenyaa akka argitanii fi nu waliin kabajdan kabajaan isin afeerra.
+        </p>
+
+        <div class="sincerely">
+          Kabajaan
+          <strong>ADDEE ETENESH GEZAGN Fi OBBOO GIRMA SOLOMON</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sarara Dambalii -->
+    <div class="wave-divider">
+      <svg viewBox="0 0 480 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M-20 48 C 90 12, 160 72, 260 36 C 350 4, 415 62, 500 28" stroke="#f4efe6" stroke-width="10" stroke-linecap="round" opacity="0.9"/>
+        <path d="M-20 56 C 90 20, 160 80, 260 44 C 350 12, 415 70, 500 36" stroke="#a6a096" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+      </svg>
+    </div>
+
+    <!-- Kaalaandarii & Lakkooftuu Yeroo -->
+    <section class="section" id="calendar-section">
+      <h2 class="section-title">Guyyaa Qabadhaa</h2>
+      <div class="section-couple">Dani FI Betty</div>
+
+      <div class="calendar-box">
+        <img class="cal-bg" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80" alt="Suuraa Duubaa" />
+        <div class="calendar-inner">
+          <div class="weekdays">
+            <span>DIL</span><span>WIX</span><span>QIB</span><span>ROB</span><span>KAM</span><span>JIM</span><span>SAN</span>
+          </div>
+          <div class="days-grid" id="calendarDays"></div>
+
+          <div class="date-line" style="margin-top: 22px;">Amajii • 24 • 2027</div>
+          <div class="journey-text">Imalli Keenya Ni Jalqaba <span>♥</span></div>
+
+          <div class="countdown-grid">
+            <div class="count-card">
+              <div class="count-num" id="days">00</div>
+              <div class="count-label">GUYYAA</div>
+            </div>
+            <div class="count-card">
+              <div class="count-num" id="hours">00</div>
+              <div class="count-label">SA'AATII</div>
+            </div>
+            <div class="count-card">
+              <div class="count-num" id="minutes">00</div>
+              <div class="count-label">DAQIIQAA</div>
+            </div>
+            <div class="count-card">
+              <div class="count-num" id="seconds">00</div>
+              <div class="count-label">SEKOONDII</div>
+            </div>
+          </div>
+
+          <button class="btn-outline" onclick="downloadICS()">📅 Kaalaandarii Irratti Galmeessi</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sarara Dambalii -->
+    <div class="wave-divider">
+      <svg viewBox="0 0 480 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M-20 35 C 110 70, 200 10, 310 44 C 390 68, 440 22, 500 40" stroke="#f4efe6" stroke-width="9" stroke-linecap="round" opacity="0.85"/>
+      </svg>
+    </div>
+
+    <!-- Tarree Sagantaa -->
+    <section class="section" id="timeline-section">
+      <h2 class="section-title">Sagantaa Guyyichaa</h2>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <span class="timeline-badge">A</span>
+          <h3>Waldaa (Church)</h3>
+          <p>EECMY / Metu Keta Congregation<br />Mattuu (Metu)</p>
+          <span class="timeline-time">Sa'aatii 6:30 (12:30 PM)</span>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-badge">B</span>
+          <h3>Affeerraa Irbaataa (Reception)</h3>
+          <p>Mettu P.A Recreation Center<br />Mattuu (Metu)</p>
+          <span class="timeline-time">Sa'aatii 11:30 (5:30 PM)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kuusaa Suuraa -->
+    <section class="section" id="gallery-section">
+      <h2 class="section-title">Kuusaa Suuraa</h2>
+
+      <div class="gallery-container">
+        <img class="gallery-slide active" src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80" alt="Suuraa 1" />
+        <img class="gallery-slide" src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80" alt="Suuraa 2" />
+        <img class="gallery-slide" src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80" alt="Suuraa 3" />
+        <img class="gallery-slide" src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=800&q=80" alt="Suuraa 4" />
+        <img class="gallery-slide" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80" alt="Suuraa 5" />
+
+        <button class="gallery-nav prev" onclick="changeSlide(-1)">‹</button>
+        <button class="gallery-nav next" onclick="changeSlide(1)">›</button>
+      </div>
+
+      <div class="gallery-dots" id="galleryDots"></div>
+    </section>
+
+    <!-- Kaartaa Bakkaa -->
+    <section class="section" id="location-section">
+      <h2 class="section-title">Bakka Sagantaa</h2>
+
+      <div class="map-card">
+        <iframe
+          id="venueMap"
+          class="map-frame"
+          loading="lazy"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d785.2123965098888!2d35.57419474263977!3d8.311828282598423!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x17ab6b901ecb1f71%3A0x14b7a3b031665f14!2sEECMY%2FMetu%20Keta%20Congregation!5e1!3m2!1sen!2set!4v1796733566097!5m2!1sen!2set"
+          title="Kaartaa Bakka Sagantaa">
+        </iframe>
+
+        <div class="map-switch">
+          <button class="map-tab active" id="tabChurch" onclick="switchMap('church')">Waldaa</button>
+          <button class="map-tab" id="tabReception" onclick="switchMap('reception')">Hoteela (Reception)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sarara Dambalii -->
+    <div class="wave-divider">
+      <svg viewBox="0 0 480 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M-20 44 C 100 14, 190 68, 300 32 C 380 6, 435 58, 500 30" stroke="#f4efe6" stroke-width="10" stroke-linecap="round" opacity="0.88"/>
+      </svg>
+    </div>
+
+    <!-- Unka Hirmaannaa (RSVP) -->
+    <section class="section" id="rsvp-section">
+      <h2 class="section-title">Nu Waliin Argamaa</h2>
+
+      <form class="rsvp-form" id="rsvpForm" onsubmit="handleRSVP(event)">
+        <div class="field-group">
+          <label class="field-label" for="guestName">MAQAA GUUTUU</label>
+          <input type="text" id="guestName" placeholder="Maqaa keessan barreessaa" required />
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">SAGANTAA IRRATTI NI ARGAAMTUU?</span>
+          <label class="radio-option">
+            <input type="radio" name="attending" value="Eeyyee, Nan Argama" checked />
+            <span>Eeyyee, Nan Argama</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="attending" value="Dhiifama, Hin Danda'u" />
+            <span>Dhiifama, Hin Danda'u</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="attending" value="Tarii Nan Argama" />
+            <span>Tarii Nan Argama</span>
+          </label>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">GARA EENYUU DHAABATTU?</span>
+          <label class="radio-option">
+            <input type="radio" name="side" value="Gara Misirrichaa" checked />
+            <span>Gara Misirrichaa</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="side" value="Gara Misirrittii" />
+            <span>Gara Misirrittii</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="side" value="Lamaanuu" />
+            <span>Lamaanuu</span>
+          </label>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="guestMessage">DHAAMSA MISIRROOWWANIIF QABDAN</label>
+          <textarea id="guestMessage" placeholder="Hawwii gaarii misirroowwaniif barreessaa..."></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">ERGI</button>
+        <div class="rsvp-status" id="rsvpStatus"></div>
+      </form>
+    </section>
+
+    <!-- Xumura -->
+    <footer class="footer-banner">
+      <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80" alt="Suuraa Xumuraa" />
+      <div class="footer-content">
+        <div class="footer-title">Achitti wal argina!!!</div>
+        <div class="footer-credit">Afeerrii Cidhaa Dijitaalaa</div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // 1. Poostaa Banuu
+    function openInvitation() {
+      const screen = document.getElementById("envelope-screen");
+      screen.classList.add("opened");
+      const audio = document.getElementById("bgMusic");
+      if (audio.src) {
+        audio.play().catch(() => {});
+      }
+    }
+
+    // 2. Sagalee Muuziqaa To'achuu
+    function toggleAudio() {
+      const audio = document.getElementById("bgMusic");
+      const btn = document.getElementById("audioToggle");
+      if (!audio.src) {
+        btn.textContent = audio.dataset.muted === "1" ? "♪" : "🔇";
+        audio.dataset.muted = audio.dataset.muted === "1" ? "0" : "1";
+        return;
+      }
+      if (audio.paused) {
+        audio.play();
+        btn.textContent = "♪";
+      } else {
+        audio.pause();
+        btn.textContent = "🔇";
+      }
+    }
+
+    // 3. Kaalaandarii Amajii 2027 Ijaaruu (Amajii 1, 2027 = Jimaata -> Amajii 24 = Dilbata)
+    (function buildCalendar() {
+      const grid = document.getElementById("calendarDays");
+      const startDay = 5; // 0=Dilbata, 1=Wixata, 2=Qibxata, 3=Roobii, 4=Kamisa, 5=Jimaata
+      const totalDays = 31;
+
+      for (let i = 0; i < startDay; i++) {
+        const empty = document.createElement("div");
+        empty.className = "day-cell";
+        grid.appendChild(empty);
+      }
+
+      for (let d = 1; d <= totalDays; d++) {
+        const cell = document.createElement("div");
+        cell.className = "day-cell" + (d === 24 ? " special" : "");
+        cell.textContent = d;
+        grid.appendChild(cell);
+      }
+    })();
+
+    // 4. Lakkooftuu Yeroo Haftuu (Countdown)
+    const targetDate = new Date("2027-01-24T12:30:00").getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, targetDate - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").textContent = String(days).padStart(2, "0");
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 5. Kaalaandarii Bilbilaa Irratti Buusuu (.ICS)
+    function downloadICS() {
+      const icsContent = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Afeerrii Cidhaa//OM",
+        "BEGIN:VEVENT",
+        "SUMMARY:Cidha Dani fi Betty",
+        "DTSTART:20270124T123000",
+        "DTEND:20270124T220000",
+        "LOCATION:EECMY / Metu Keta Congregation, Mattuu",
+        "DESCRIPTION:Cidha Dani fi Betty kabajuuf nu waliin argamaa.",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "afeerrii-cidhaa.ics";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // 6. Kuusaa Suuraa (Gallery Slider)
+    const slides = document.querySelectorAll(".gallery-slide");
+    const dotsContainer = document.getElementById("galleryDots");
+    let currentSlide = 0;
+
+    slides.forEach((_, idx) => {
+      const dot = document.createElement("span");
+      dot.className = "dot" + (idx === 0 ? " active" : "");
+      dot.onclick = () => goToSlide(idx);
+      dotsContainer.appendChild(dot);
+    });
+
+    function goToSlide(index) {
+      slides[currentSlide].classList.remove("active");
+      dotsContainer.children[currentSlide].classList.remove("active");
+      currentSlide = (index + slides.length) % slides.length;
+      slides[currentSlide].classList.add("active");
+      dotsContainer.children[currentSlide].classList.add("active");
+    }
+
+    function changeSlide(step) {
+      goToSlide(currentSlide + step);
+    }
+
+    // 7. Kaartaa Jijjiiruu
+    function switchMap(venue) {
+      const iframe = document.getElementById("venueMap");
+      const tabChurch = document.getElementById("tabChurch");
+      const tabReception = document.getElementById("tabReception");
+
+      if (venue === "church") {
+        iframe.src = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d785.2123965098888!2d35.57419474263977!3d8.311828282598423!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x17ab6b901ecb1f71%3A0x14b7a3b031665f14!2sEECMY%2FMetu%20Keta%20Congregation!5e1!3m2!1sen!2set!4v1796733566097!5m2!1sen!2set";
+        tabChurch.classList.add("active");
+        tabReception.classList.remove("active");
+      } else {
+        iframe.src = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2063.5298665648793!2d35.56510560746919!3d8.306381713086513!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x17ab15fe54011437%3A0x95835176e67ed957!2sMettu%20P.A%20recreation%20center!5e1!3m2!1sen!2set!4v1796733795378!5m2!1sen!2set";
+        tabReception.classList.add("active");
+        tabChurch.classList.remove("active");
+      }
+    }
+
+    // 8. Deebii RSVP Gara Telegram Bot Erguu
+    const TELEGRAM_BOT_TOKEN = "9122016210:AAHetE3zZ6VZsaHGBMMohtNXTqTKHFPSGCs";
+    const TELEGRAM_CHAT_ID = "8612761707";
+
+    async function handleRSVP(e) {
+      e.preventDefault();
+      const name = document.getElementById("guestName").value.trim();
+      const attending = document.querySelector('input[name="attending"]:checked').value;
+      const side = document.querySelector('input[name="side"]:checked').value;
+      const message = document.getElementById("guestMessage").value.trim();
+      const status = document.getElementById("rsvpStatus");
+      const submitBtn = document.getElementById("submitBtn");
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "ERGAMAA JIRA...";
+      status.style.color = "#8be9a8";
+      status.textContent = "";
+
+      const text =
+        `💍 Deebii Afeerrii Cidhaa (RSVP)\n\n` +
+        `👤 Maqaa: ${name}\n` +
+        `✅ Hirmaannaa: ${attending}\n` +
+        `🤝 Garee: ${side}\n` +
+        `💌 Dhaamsa: ${message || "Hin jiru"}`;
+
+      try {
+        if (TELEGRAM_BOT_TOKEN && TELEGRAM_CHAT_ID) {
+          const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              chat_id: TELEGRAM_CHAT_ID,
+              text: text
+            })
+          });
+
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            throw new Error(data.description || `HTTP ${res.status}`);
+          }
+        }
+
+        status.style.color = "#8be9a8";
+        status.textContent = `Galatoomaa, ${name}! Deebiin keessan (${attending}) milkaa'inaan ergameera.`;
+        e.target.reset();
+      } catch (err) {
+        status.style.color = "#ff8585";
+        status.textContent = `Rakkoon uumameera: ${err.message}`;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "ERGI";
+      }
+    }
+  </script>
+</body>
+</html>
